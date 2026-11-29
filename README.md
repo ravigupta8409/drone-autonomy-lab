@@ -2,11 +2,7 @@
 
 A simulation lab built on **PX4 and ArduPilot SITL, Gazebo Harmonic and ROS 2 Jazzy**, in four steps:
 
-1. Fly trajecto
-
-https://github.com/user-attachments/assets/59ec1c7b-3173-4844-9199-be4aa4695094
-
-ries from my own code on both autopilots.
+1. Fly trajectories from my own code on both autopilots.
 2. Map a textured yard with a depth camera (RTAB-Map).
 3. Fly **without GPS**, with camera odometry as EKF2's only position source.
 4. Move the ROS 2 side onto a containerised "companion computer".
