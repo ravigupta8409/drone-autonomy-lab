@@ -42,6 +42,7 @@ Feed-forward vs feedback, seen on both autopilots:
   checks timing too.
 
 With vision only (2E), EKF2 held the true path to 5 cm, as well as the GPS baseline in this simulation.
+![GPS baseline](docs/images/ate_2d_gps_baseline.png) ![Visual odometry vs truth](docs/images/visual_odometry_vs_truth.png)
 
 ## Architecture
 
