@@ -2,15 +2,19 @@
 
 A simulation lab built on **PX4 and ArduPilot SITL, Gazebo Harmonic and ROS 2 Jazzy**, in four steps:
 
-1. Fly trajectories from my own code on both autopilots.
+1. Fly trajecto
+
+https://github.com/user-attachments/assets/59ec1c7b-3173-4844-9199-be4aa4695094
+
+ries from my own code on both autopilots.
 2. Map a textured yard with a depth camera (RTAB-Map).
 3. Fly **without GPS**, with camera odometry as EKF2's only position source.
 4. Move the ROS 2 side onto a containerised "companion computer".
 
 Every result below is measured against the simulator's ground truth.
 
-<!-- TODO video: on github.com, edit this README, drag the compressed .mp4 (max 10 MB) onto this line,
-     and GitHub replaces it with a player link. Caption suggestion below. -->
+https://github.com/user-attachments/assets/73e306d3-5e01-4072-b4ed-2debd45f15ef
+
 *GPS-denied flight, camera only: QGC (left) draws the circle from PX4's vision-based estimate,
 and Gazebo (right) shows the simulated yard.*
 
