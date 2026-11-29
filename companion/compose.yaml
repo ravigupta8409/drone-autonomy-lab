@@ -1,0 +1,27 @@
+# The "companion computer": its own container with its own IP on its own network,
+# like a Raspberry Pi / Jetson wired to the flight controller.
+#
+#   cd ~/drone/companion
+#   docker compose up -d                 # agent only
+#   MISSION=true docker compose up -d    # agent + circle mission
+#   docker compose logs -f
+#   docker compose down
+name: drone
+
+services:
+  companion:
+    build: .
+    image: drone-companion:latest
+    container_name: companion
+    hostname: companion
+    restart: unless-stopped
+    command: ["ros2", "launch", "drone_offboard", "companion.launch.py", "mission:=${MISSION:-false}"]
+    networks:
+      dronenet:
+        ipv4_address: 172.30.0.10    # PX4's UXRCE_DDS_AG_IP points here
+
+networks:
+  dronenet:
+    ipam:
+      config:
+        - subnet: 172.30.0.0/24      # the laptop is 172.30.0.1 on this network

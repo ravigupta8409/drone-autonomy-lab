@@ -1,0 +1,35 @@
+# ros_gz_bridge config: Gazebo topics of the x500_rgbd camera -> ROS 2.
+# The gz names come from <topic>rgbd</topic> in ~/drone/sim/models/x500_rgbd/model.sdf.
+# Check them with:  gz topic -l | grep -E 'rgbd|clock'
+- ros_topic_name: "/clock"
+  gz_topic_name: "/world/mapping_yard/clock"
+  ros_type_name: "rosgraph_msgs/msg/Clock"
+  gz_type_name: "gz.msgs.Clock"
+  direction: GZ_TO_ROS
+
+- ros_topic_name: "/camera/image"
+  gz_topic_name: "/rgbd/image"
+  ros_type_name: "sensor_msgs/msg/Image"
+  gz_type_name: "gz.msgs.Image"
+  direction: GZ_TO_ROS
+
+- ros_topic_name: "/camera/depth_image"
+  gz_topic_name: "/rgbd/depth_image"
+  ros_type_name: "sensor_msgs/msg/Image"
+  gz_type_name: "gz.msgs.Image"
+  direction: GZ_TO_ROS
+
+- ros_topic_name: "/camera/camera_info"
+  gz_topic_name: "/rgbd/camera_info"
+  ros_type_name: "sensor_msgs/msg/CameraInfo"
+  gz_type_name: "gz.msgs.CameraInfo"
+  direction: GZ_TO_ROS
+
+# The x500's IMU (250 Hz, frame_id base_link via <gz_frame_id> in PX4's x500_base model).
+# RTAB-Map uses its gravity direction to keep the map level (imu_topic:=/imu in 2D).
+# Named /imu, not RTAB-Map's default /imu/data, so RTAB-Map only uses it when asked to.
+- ros_topic_name: "/imu"
+  gz_topic_name: "/world/mapping_yard/model/x500_rgbd_0/link/base_link/sensor/imu_sensor/imu"
+  ros_type_name: "sensor_msgs/msg/Imu"
+  gz_type_name: "gz.msgs.IMU"
+  direction: GZ_TO_ROS
