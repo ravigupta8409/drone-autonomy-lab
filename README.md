@@ -39,8 +39,9 @@ Feed-forward vs feedback, seen on both autopilots:
   radius error (0.08 m) looked *better* than with feed-forward. Measuring the true position
   against the setpoint at the same moment shows the real picture: 2.32 m vs 0.38 m. The lesson:
   pick an error metric that matches the goal. Radius error checks the shape; tracking error
-  checks timing too. With vision only, EKF2 held the true path to
-5 cm, as well as the GPS baseline in this simulation.
+  checks timing too.
+
+With vision only (2E), EKF2 held the true path to 5 cm, as well as the GPS baseline in this simulation.
 
 ## Architecture
 
